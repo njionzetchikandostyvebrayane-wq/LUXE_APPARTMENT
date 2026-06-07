@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ============================================================
+         LUXE APARTMENT - By Résidence Meli
+         Site Web Principal - index.html
+         Auteur : Développement Web
+         Description : Page principale du site immobilier de luxe
+    ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luxe Apartment by Résidence Meli - Appartements, Studios, Suites de luxe à Douala, Cameroun">
+    <meta name="keywords" content="appartement meublé, studio, suite, salle de fête, piscine, restaurant, Douala, Cameroun">
+    <title>Luxe Apartment | By Résidence Meli — Douala, Cameroun</title>
+
+    <!-- ============================================================
+         POLICES GOOGLE FONTS - Typographie Luxe
+    ============================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- ============================================================
+         FONT AWESOME - Icônes
+    ============================================================ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- ============================================================
+         FEUILLE DE STYLE PRINCIPALE
+    ============================================================ -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ============================================================
+         CONFIGURATION DU SITE — Modifiez ici votre numéro WhatsApp
+         et l URL de votre serveur PHP
+    ============================================================ -->
+    <script>
+        /* ✦ CONFIGURATION GLOBALE — À modifier avant mise en ligne */
+        var SITE_CONFIG = {
+            whatsapp:    "237692014643",  /* ← Remplacez par votre vrai numéro (sans +) */
+            php_url:     "reservation.php", /* ← Chemin vers le fichier PHP              */
+            site_name:   "Luxe Apartment",
+            adresse:     "Carrefour Abou de Bangui, Douala, Cameroun"
+        };
+    </script>
+</head>
+<body>
+
+    <!-- ============================================================
+         CURSEUR PERSONNALISÉ (effet luxe)
+    ============================================================ -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- ============================================================
+         ÉCRAN DE CHARGEMENT (Preloader)
+    ============================================================ -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo">
+                <!-- Logo textuel animé pendant le chargement -->
+                <span class="pre-l">L</span>
+                <span class="pre-text">UXE</span>
+            </div>
+            <div class="preloader-line"></div>
+            <p class="preloader-sub">By Résidence Meli</p>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL DE CONNEXION ADMINISTRATEUR
+         (Apparaît après 5 clics sur le logo)
+    ============================================================ -->
+    <div id="adminModal" class="admin-modal" style="display:none;">
+        <div class="admin-modal-overlay" onclick="closeAdminModal()"></div>
+        <div class="admin-modal-box">
+            <!-- En-tête du modal admin -->
+            <div class="admin-modal-header">
+                <div class="admin-modal-logo">⚙</div>
+                <h2>Espace Administrateur</h2>
+                <p>Connexion sécurisée — Luxe Apartment</p>
+                <button class="admin-modal-close" onclick="closeAdminModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <!-- Formulaire de connexion admin -->
+            <div class="admin-modal-body">
+                <div class="admin-form-group">
+                    <label for="adminUsername">
+                        <i class="fas fa-user"></i> Nom d'utilisateur
+                    </label>
+                    <input type="text" id="adminUsername" placeholder="Entrez votre identifiant" autocomplete="off">
+                </div>
+                <div class="admin-form-group">
+                    <label for="adminPassword">
+                        <i class="fas fa-lock"></i> Mot de passe
+                    </label>
+                    <input type="password" id="adminPassword" placeholder="Entrez votre mot de passe">
+                </div>
+                <!-- Message d'erreur connexion -->
+                <div id="adminError" class="admin-error" style="display:none;">
+                    <i class="fas fa-exclamation-triangle"></i> Identifiants incorrects. Réessayez.
+                </div>
+                <button class="admin-login-btn" onclick="adminLogin()">
+                    <span>Se connecter</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         PANNEAU ADMINISTRATEUR
+         (Visible uniquement après connexion réussie)
+    ============================================================ -->
+    <div id="adminPanel" class="admin-panel" style="display:none;">
+        <div class="admin-panel-header">
+            <div class="admin-panel-title">
+                <i class="fas fa-shield-alt"></i>
+                <span>Tableau de Bord Admin — Luxe Apartment</span>
+            </div>
+            <div class="admin-panel-actions">
+                <!-- Compteur de visites -->
+                <div class="admin-stat-badge">
+                    <i class="fas fa-eye"></i>
+                    <span>Visites : <strong id="visitCount">0</strong></span>
+                </div>
+                <button class="admin-logout-btn" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenu du tableau de bord admin -->
+        <div class="admin-panel-body">
+            <!-- Onglets de navigation admin -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="showAdminTab('photos')">
+                    <i class="fas fa-images"></i> Gestion Photos
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('prices')">
+                    <i class="fas fa-tag"></i> Gestion Prix
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('reservations')">
+                    <i class="fas fa-calendar-check"></i> Réservations
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('stats')">
+                    <i class="fas fa-chart-bar"></i> Statistiques
+                </button>
+            </div>
+
+            <!-- ==================
+                 ONGLET PHOTOS
+            ================== -->
+            <div id="adminTab-photos" class="admin-tab-content active">
+                <h3>Gestion des Photos par Service</h3>
+                <p class="admin-hint">Sélectionnez un service et ajoutez jusqu'à 20 photos depuis votre galerie.</p>
+                <!-- Sélecteur de service pour upload -->
+                <div class="admin-service-selector">
+                    <select id="photoServiceSelect" class="admin-select">
+                        <option value="">-- Choisir un service --</option>
+                        <option value="appartements">Appartements Meublés</option>
+                        <option value="studios">Studios Meublés</option>
+                        <option value="chambres">Chambres Meublées</option>
+                        <option value="suites">Suites de Luxe</option>
+                        <option value="salle-fete">Salle de Fête</option>
+                        <option value="piscine">Piscine</option>
+                        <option value="restaurant">Restaurant</option>
+                        <option value="voitures">Location de Voitures</option>
+                    </select>
+                    <!-- Zone de dépôt de fichiers -->
+                    <div class="admin-upload-zone" onclick="document.getElementById('photoInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Cliquez ou glissez vos photos ici</p>
+                        <span>JPG, PNG, WEBP — Max 20 photos</span>
+                        <input type="file" id="photoInput" multiple accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+                    </div>
+                    <button class="admin-upload-btn" onclick="uploadPhotos()">
+                        <i class="fas fa-upload"></i> Enregistrer les photos
+                    </button>
+                </div>
+                <!-- Aperçu des photos uploadées -->
+                <div id="photoPreviewGrid" class="admin-photo-preview"></div>
+            </div>
+
+            <!-- ==================
+                 ONGLET PRIX
+            ================== -->
+            <div id="adminTab-prices" class="admin-tab-content">
+                <h3>Gestion des Prix (FCFA)</h3>
+                <p class="admin-hint">Modifiez les prix de chaque service. Laissez vide pour ne pas afficher de prix.</p>
+                <div class="admin-prices-grid">
+                    <!-- Chaque service a son champ de prix -->
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-building"></i> Appartements Meublés</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-appartements" placeholder="Ex: 50000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / nuit</span>
+                        </div>
+                    </div>
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-home"></i> Studios Meublés</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-studios" placeholder="Ex: 30000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / nuit</span>
+                        </div>
+                    </div>
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-bed"></i> Chambres Meublées</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-chambres" placeholder="Ex: 20000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / nuit</span>
+                        </div>
+                    </div>
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-crown"></i> Suites de Luxe</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-suites" placeholder="Ex: 80000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / nuit</span>
+                        </div>
+                    </div>
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-glass-cheers"></i> Salle de Fête (sans traiteur)</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-salle-fete" placeholder="Ex: 150000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / événement</span>
+                        </div>
+                    </div>
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-utensils"></i> Salle de Fête (avec traiteur)</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-salle-traiteur" placeholder="Ex: 300000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / événement</span>
+                        </div>
+                    </div>
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-swimming-pool"></i> Piscine</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-piscine" placeholder="Ex: 5000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / personne</span>
+                        </div>
+                    </div>
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-concierge-bell"></i> Restaurant</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-restaurant" placeholder="Ex: 10000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / couvert</span>
+                        </div>
+                    </div>
+                    <div class="admin-price-item">
+                        <label><i class="fas fa-car"></i> Location de Voitures</label>
+                        <div class="admin-price-input-group">
+                            <input type="number" id="price-voitures" placeholder="Ex: 25000" class="admin-input">
+                            <span class="admin-price-unit">FCFA / jour</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="admin-save-btn" onclick="savePrices()">
+                    <i class="fas fa-save"></i> Enregistrer les prix
+                </button>
+            </div>
+
+            <!-- ==================
+                 ONGLET RÉSERVATIONS
+            ================== -->
+            <div id="adminTab-reservations" class="admin-tab-content">
+                <h3>Réservations du Jour</h3>
+                <p class="admin-hint">Liste de toutes les réservations reçues, triées par date.</p>
+                <!-- Filtre par date -->
+                <div class="admin-filter-bar">
+                    <input type="date" id="reservationDateFilter" class="admin-input" onchange="filterReservations()">
+                    <button class="admin-filter-btn" onclick="filterReservations()">
+                        <i class="fas fa-filter"></i> Filtrer
+                    </button>
+                    <button class="admin-filter-btn" onclick="loadAllReservations()">
+                        <i class="fas fa-list"></i> Toutes
+                    </button>
+                </div>
+                <!-- Tableau des réservations -->
+                <div class="admin-reservations-table-wrapper">
+                    <table class="admin-reservations-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nom</th>
+                                <th>WhatsApp</th>
+                                <th>Service</th>
+                                <th>Date / Période</th>
+                                <th>Reçu le</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservationsTableBody">
+                            <!-- Rempli dynamiquement par JavaScript -->
+                            <tr>
+                                <td colspan="8" class="admin-empty">Aucune réservation pour le moment.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ==================
+                 ONGLET STATISTIQUES
+            ================== -->
+            <div id="adminTab-stats" class="admin-tab-content">
+                <h3>Statistiques du Site</h3>
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <i class="fas fa-eye"></i>
+                        <div>
+                            <span class="stat-number" id="statVisits">0</span>
+                            <span class="stat-label">Visites Totales</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>
+                            <span class="stat-number" id="statReservations">0</span>
+                            <span class="stat-label">Réservations Totales</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-calendar-day"></i>
+                        <div>
+                            <span class="stat-number" id="statTodayRes">0</span>
+                            <span class="stat-label">Réservations Aujourd'hui</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <span class="stat-number" id="statPopular">—</span>
+                            <span class="stat-label">Service le Plus Demandé</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         BARRE DE NAVIGATION PRINCIPALE
+    ============================================================ -->
+    <header id="mainHeader" class="main-header">
+        <nav class="navbar">
+            <!-- Logo (5 clics déclenchent le modal admin) -->
+            <div class="nav-logo" id="adminTrigger" title="Luxe Apartment">
+                <!-- Compteur de clics caché -->
+                <div class="logo-wrapper">
+                    <span class="logo-l">L</span>
+                    <span class="logo-rest">UXE</span>
+                </div>
+                <div class="logo-sub">
+                    <div class="logo-line"></div>
+                    <span>APARTMENT</span>
+                    <div class="logo-line"></div>
+                </div>
+                <span class="logo-byline">By Résidence Meli</span>
+                <!-- Indicateur de clics admin (invisible) -->
+                <span id="clickIndicator" class="click-indicator"></span>
+            </div>
+
+            <!-- Liens de navigation -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link">Accueil</a></li>
+                <li><a href="#services" class="nav-link">Nos Services</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        Hébergement <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#appartements"><i class="fas fa-building"></i> Appartements</a></li>
+                        <li><a href="#studios"><i class="fas fa-home"></i> Studios</a></li>
+                        <li><a href="#chambres"><i class="fas fa-bed"></i> Chambres</a></li>
+                        <li><a href="#suites"><i class="fas fa-crown"></i> Suites</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        Événements <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#salle-fete"><i class="fas fa-glass-cheers"></i> Salle de Fête</a></li>
+                        <li><a href="#piscine"><i class="fas fa-swimming-pool"></i> Piscine</a></li>
+                        <li><a href="#restaurant"><i class="fas fa-concierge-bell"></i> Restaurant</a></li>
+                    </ul>
+                </li>
+                <li><a href="#voitures" class="nav-link">Location Auto</a></li>
+                <li><a href="#localisation" class="nav-link">Localisation</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- Bouton réservation + WhatsApp dans la nav -->
+            <div class="nav-actions">
+                <a href="https://wa.me/237692014643" target="_blank" class="nav-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="#reservation" class="nav-reserve-btn">
+                    <span>Réserver</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Bouton menu mobile (hamburger) -->
+            <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+         SECTION HERO - Bannière principale
+    ============================================================ -->
+    <section id="hero" class="hero-section">
+        <!-- Fond animé avec particules dorées -->
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+            <!-- Particules décoratives -->
+            <div class="hero-particles" id="heroParticles"></div>
+        </div>
+
+        <!-- Contenu central du Hero -->
+        <div class="hero-content">
+            <!-- Badge de qualité -->
+            <div class="hero-badge">
+                <span class="badge-star">✦</span>
+                <span>Résidence d'Excellence à Douala makepe</span>
+                <span class="badge-star">✦</span>
+            </div>
+
+            <!-- Titre principal -->
+            <h1 class="hero-title">
+                <span class="hero-title-line">L'Art de</span>
+                <span class="hero-title-main">Vivre Luxe</span>
+                <span class="hero-title-sub">au Cœur de Douala</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="hero-description">
+                Appartements, Studios, Suites · Salle de Fête · Piscine · Restaurant · Location de Voitures<br>
+                <em>Carrefour Abou de Bangui, Douala — Cameroun</em>
+            </p>
+
+            <!-- Boutons d'action du Hero -->
+            <div class="hero-actions">
+                <a href="#services" class="hero-btn-primary">
+                    <span>Découvrir nos Services</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+                <a href="#reservation" class="hero-btn-secondary">
+                    <span>Réserver Maintenant</span>
+                    <i class="fas fa-calendar-alt"></i>
+                </a>
+            </div>
+
+            <!-- Stats rapides -->
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-num">8</span>
+                    <span class="hero-stat-label">Services</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">24/7</span>
+                    <span class="hero-stat-label">Disponible</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">★★★★★</span>
+                    <span class="hero-stat-label">Prestige</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicateur de scroll -->
+        <div class="hero-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Défiler</span>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         BANDE DORÉE DE SÉPARATION (élément décoratif luxe)
+    ============================================================ -->
+    <div class="gold-ribbon">
+        <div class="gold-ribbon-inner">
+            <span>✦ Résidence d'Excellence</span>
+            <span>✦ Douala, Cameroun</span>
+            <span>✦ Location Meublée</span>
+            <span>✦ Événements</span>
+            <span>✦ Gastronomie</span>
+            <span>✦ Piscine</span>
+            <span>✦ Location Automobile</span>
+            <span>✦ Résidence d'Excellence</span>
+            <span>✦ Douala, Cameroun</span>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION PRÉSENTATION (About)
+    ============================================================ -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <!-- Texte de présentation -->
+                <div class="about-text">
+                    <div class="section-label">Qui Sommes-Nous</div>
+                    <h2 class="section-title">
+                        Une Expérience<br>
+                        <em>Hors du Commun</em>
+                    </h2>
+                    <p class="about-desc">
+                        Bienvenue à <strong>Luxe Apartment by Résidence Meli</strong>, votre havre de prestige 
+                        au cœur de Douala. Situés au Carrefour Abou de Bangui, nous offrons une gamme complète 
+                        de services haut de gamme alliant confort moderne et hospitalité africaine.
+                    </p>
+                    <p class="about-desc">
+                        Que vous soyez en voyage d'affaires, en vacances en famille ou en quête d'un cadre 
+                        exceptionnel pour vos événements, Luxe Apartment est votre destination idéale.
+                    </p>
+                    <!-- Chiffres clés -->
+                    <div class="about-numbers">
+                        <div class="about-number">
+                            <span class="number-val">8+</span>
+                            <span class="number-label">Services Premium</span>
+                        </div>
+                        <div class="about-number">
+                            <span class="number-val">100%</span>
+                            <span class="number-label">Satisfaction Client</span>
+                        </div>
+                        <div class="about-number">
+                            <span class="number-val">24h</span>
+                            <span class="number-label">Service Continu</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image décorative about -->
+                <div class="about-visual">
+                    <div class="about-img-frame">
+                        <!-- Placeholder image — remplacez par une vraie photo de la résidence -->
+                        <div class="about-img-placeholder">
+                            <i class="fas fa-building"><img src="immeuble 2026-06-05 at 8.03.48 PM.jpeg" alt=""></i>
+                            <span>Résidence Meli</span>
+                        </div>
+                        <div class="about-img-badge">
+                            <i class="fas fa-award"></i>
+                            <span>Résidence<br>de Luxe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION SERVICES OVERVIEW
+    ============================================================ -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <!-- En-tête de section -->
+            <div class="section-header">
+                <div class="section-label">Ce que Nous Offrons</div>
+                <h2 class="section-title">Nos Services <em>d'Exception</em></h2>
+                <p class="section-subtitle">
+                    Découvrez l'ensemble de nos prestations conçues pour vous offrir 
+                    une expérience inoubliable à Douala
+                </p>
+                <div class="section-ornament">
+                    <div class="ornament-line"></div>
+                    <span class="ornament-diamond">◆</span>
+                    <div class="ornament-line"></div>
+                </div>
+            </div>
+
+            <!-- Grille des 8 services -->
+            <div class="services-grid">
+
+                <!-- SERVICE 1 : Appartements Meublés -->
+                <div class="service-card" id="appartements" data-service="appartements">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="service-img-gallery">
+                                <!-- 20 emplacements photos — l'admin les remplit via le panneau -->
+                                <div class="gallery-main" id="gallery-main-appartements">
+                                    <div class="gallery-placeholder">
+                                        <i class="fas fa-images"></i>
+                                        <span>Photos à venir</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-thumbs" id="gallery-thumbs-appartements">
+                                    <!-- Miniatures générées dynamiquement -->
+                                </div>
+                            </div>
+                            <div class="service-info">
+                                <h3>Appartements Meublés</h3>
+                                <p>Spacieux et entièrement équipés, nos appartements offrent tout le confort d'un foyer avec le prestige d'un palace.</p>
+                                <div class="service-price" id="display-price-appartements">
+                                    <!-- Prix défini par l'admin -->
+                                    <span class="price-on-request">Prix sur demande</span>
+                                </div>
+                                <div class="service-features">
+                                    <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+                                    <span><i class="fas fa-snowflake"></i> Climatisé</span>
+                                    <span><i class="fas fa-tv"></i> TV Écran Plat</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#reservation" class="service-book-btn" data-service="Appartement Meublé">
+                        <span>Réserver</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- SERVICE 2 : Studios Meublés -->
+                <div class="service-card" id="studios" data-service="studios">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="service-img-gallery">
+                                <div class="gallery-main" id="gallery-main-studios">
+                                    <div class="gallery-placeholder">
+                                        <i class="fas fa-images"></i>
+                                        <span>Photos à venir</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-thumbs" id="gallery-thumbs-studios"></div>
+                            </div>
+                            <div class="service-info">
+                                <h3>Studios Meublés</h3>
+                                <p>Idéaux pour les séjours courts ou longs, nos studios allient intimité et fonctionnalité dans un cadre raffiné.</p>
+                                <div class="service-price" id="display-price-studios">
+                                    <span class="price-on-request">Prix sur demande</span>
+                                </div>
+                                <div class="service-features">
+                                    <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+                                    <span><i class="fas fa-utensils"></i> Kitchenette</span>
+                                    <span><i class="fas fa-shower"></i> Salle de Bain</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#reservation" class="service-book-btn" data-service="Studio Meublé">
+                        <span>Réserver</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- SERVICE 3 : Chambres Meublées -->
+                <div class="service-card" id="chambres" data-service="chambres">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="service-img-gallery">
+                                <div class="gallery-main" id="gallery-main-chambres">
+                                    <div class="gallery-placeholder">
+                                        <i class="fas fa-images"></i>
+                                        <span>Photos à venir</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-thumbs" id="gallery-thumbs-chambres"></div>
+                            </div>
+                            <div class="service-info">
+                                <h3>Chambres Meublées</h3>
+                                <p>Des chambres élégantes et confortables, idéales pour les voyageurs d'affaires et les touristes exigeants.</p>
+                                <div class="service-price" id="display-price-chambres">
+                                    <span class="price-on-request">Prix sur demande</span>
+                                </div>
+                                <div class="service-features">
+                                    <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+                                    <span><i class="fas fa-snowflake"></i> Climatisé</span>
+                                    <span><i class="fas fa-lock"></i> Sécurisé</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#reservation" class="service-book-btn" data-service="Chambre Meublée">
+                        <span>Réserver</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- SERVICE 4 : Suites de Luxe -->
+                <div class="service-card service-card--featured" id="suites" data-service="suites">
+                    <div class="service-card-badge">★ Premium</div>
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="service-img-gallery">
+                                <div class="gallery-main" id="gallery-main-suites">
+                                    <div class="gallery-placeholder">
+                                        <i class="fas fa-images"></i>
+                                        <span>Photos à venir</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-thumbs" id="gallery-thumbs-suites"></div>
+                            </div>
+                            <div class="service-info">
+                                <h3>Suites de Luxe</h3>
+                                <p>Le summum du confort et de l'élégance. Nos suites Presidential et Royale redéfinissent le luxe à l'africaine.</p>
+                                <div class="service-price" id="display-price-suites">
+                                    <span class="price-on-request">Prix sur demande</span>
+                                </div>
+                                <div class="service-features">
+                                    <span><i class="fas fa-gem"></i> Prestige</span>
+                                    <span><i class="fas fa-concierge-bell"></i> Conciergerie</span>
+                                    <span><i class="fas fa-glass-martini"></i> Minibar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#reservation" class="service-book-btn" data-service="Suite de Luxe">
+                        <span>Réserver</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- SERVICE 5 : Salle de Fête -->
+                <div class="service-card" id="salle-fete" data-service="salle-fete">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">
+                                <i class="fas fa-glass-cheers"></i>
+                            </div>
+                            <div class="service-img-gallery">
+                                <div class="gallery-main" id="gallery-main-salle-fete">
+                                    <div class="gallery-placeholder">
+                                        <i class="fas fa-images"></i>
+                                        <span>Photos à venir</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-thumbs" id="gallery-thumbs-salle-fete"></div>
+                            </div>
+                            <div class="service-info">
+                                <h3>Salle de Fête</h3>
+                                <p>Un cadre grandiose pour vos mariages, baptêmes, anniversaires et soirées d'entreprise. Avec ou sans service traiteur.</p>
+                                <div class="service-price" id="display-price-salle-fete">
+                                    <span class="price-on-request">Prix sur demande</span>
+                                </div>
+                                <div class="service-features">
+                                    <span><i class="fas fa-music"></i> Sono</span>
+                                    <span><i class="fas fa-lightbulb"></i> Décoration</span>
+                                    <span><i class="fas fa-utensils"></i> Traiteur dispo.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#reservation" class="service-book-btn" data-service="Salle de Fête">
+                        <span>Réserver</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- SERVICE 6 : Piscine -->
+                <div class="service-card" id="piscine" data-service="piscine">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">
+                                <i class="fas fa-swimming-pool"></i>
+                            </div>
+                            <div class="service-img-gallery">
+                                <div class="gallery-main" id="gallery-main-piscine">
+                                    <div class="gallery-placeholder">
+                                        <i class="fas fa-images"></i>
+                                        <span>Photos à venir</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-thumbs" id="gallery-thumbs-piscine"></div>
+                            </div>
+                            <div class="service-info">
+                                <h3>Piscine</h3>
+                                <p>Profitez de notre piscine extérieure aux eaux cristallines, idéale pour se détendre sous le soleil de Douala.</p>
+                                <div class="service-price" id="display-price-piscine">
+                                    <span class="price-on-request">Prix sur demande</span>
+                                </div>
+                                <div class="service-features">
+                                    <span><i class="fas fa-sun"></i> Extérieure</span>
+                                    <span><i class="fas fa-cocktail"></i> Pool Bar</span>
+                                    <span><i class="fas fa-umbrella-beach"></i> Transats</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#reservation" class="service-book-btn" data-service="Piscine">
+                        <span>Réserver</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- SERVICE 7 : Restaurant -->
+                <div class="service-card" id="restaurant" data-service="restaurant">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">
+                                <i class="fas fa-concierge-bell"></i>
+                            </div>
+                            <div class="service-img-gallery">
+                                <div class="gallery-main" id="gallery-main-restaurant">
+                                    <div class="gallery-placeholder">
+                                        <i class="fas fa-images"></i>
+                                        <span>Photos à venir</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-thumbs" id="gallery-thumbs-restaurant"></div>
+                            </div>
+                            <div class="service-info">
+                                <h3>Restaurant</h3>
+                                <p>Notre restaurant gastronomique vous propose une cuisine camerounaise et internationale raffinée, préparée par nos chefs.</p>
+                                <div class="service-price" id="display-price-restaurant">
+                                    <span class="price-on-request">Prix sur demande</span>
+                                </div>
+                                <div class="service-features">
+                                    <span><i class="fas fa-leaf"></i> Cuisine Locale</span>
+                                    <span><i class="fas fa-globe"></i> Internationale</span>
+                                    <span><i class="fas fa-wine-glass-alt"></i> Boissons</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#reservation" class="service-book-btn" data-service="Restaurant">
+                        <span>Réserver</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- SERVICE 8 : Location de Voitures -->
+                <div class="service-card" id="voitures" data-service="voitures">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="service-img-gallery">
+                                <div class="gallery-main" id="gallery-main-voitures">
+                                    <div class="gallery-placeholder">
+                                        <i class="fas fa-images"></i>
+                                        <span>Photos à venir</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-thumbs" id="gallery-thumbs-voitures"></div>
+                            </div>
+                            <div class="service-info">
+                                <h3>Location de Voitures</h3>
+                                <p>Une flotte de véhicules premium pour vos déplacements à Douala et environs. Avec ou sans chauffeur.</p>
+                                <div class="service-price" id="display-price-voitures">
+                                    <span class="price-on-request">Prix sur demande</span>
+                                </div>
+                                <div class="service-features">
+                                    <span><i class="fas fa-user-tie"></i> Avec Chauffeur</span>
+                                    <span><i class="fas fa-key"></i> Libre Service</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> Transferts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#reservation" class="service-book-btn" data-service="Location de Voiture">
+                        <span>Réserver</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div><!-- /services-grid -->
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION RÉSERVATION
+    ============================================================ -->
+    <section id="reservation" class="reservation-section">
+        <!-- Fond décoratif -->
+        <div class="reservation-bg">
+            <div class="reservation-bg-overlay"></div>
+        </div>
+
+        <div class="container">
+            <div class="reservation-wrapper">
+                <!-- Texte de gauche -->
+                <div class="reservation-text">
+                    <div class="section-label light">Réservation Rapide</div>
+                    <h2 class="section-title light">
+                        Réservez<br>
+                        <em>Votre Séjour</em>
+                    </h2>
+                    <p>
+                        Remplissez le formulaire ci-contre et notre équipe vous contactera 
+                        rapidement via WhatsApp pour confirmer votre réservation.
+                    </p>
+                    <!-- Contact WhatsApp direct -->
+                    <div class="reservation-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <span>Contactez-nous directement</span>
+                            <!-- Numéro WhatsApp — à remplacer par le vrai numéro -->
+                            <a href="https://wa.me/237692014643" target="_blank">+237 692 014 643</a>
+                        </div>
+                    </div>
+                    <!-- Avantages -->
+                    <ul class="reservation-benefits">
+                        <li><i class="fas fa-check-circle"></i> Confirmation rapide</li>
+                        <li><i class="fas fa-check-circle"></i> Aucun frais de réservation</li>
+                        <li><i class="fas fa-check-circle"></i> Annulation flexible</li>
+                        <li><i class="fas fa-check-circle"></i> Meilleur prix garanti</li>
+                    </ul>
+                </div>
+
+                <!-- Formulaire de réservation -->
+                <div class="reservation-form-card">
+                    <div class="reservation-form-header">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>Formulaire de Réservation</h3>
+                    </div>
+                    <form id="reservationForm" class="reservation-form" novalidate>
+                        <!-- Champ caché : indique au PHP quelle action exécuter -->
+                        <input type="hidden" name="action" value="reserver">
+
+                        <!-- Nom complet -->
+                        <div class="form-group">
+                            <label for="resNom">
+                                <i class="fas fa-user"></i> Nom Complet *
+                            </label>
+                            <input type="text" id="resNom" name="nom" 
+                                   placeholder="Votre nom et prénom" required>
+                        </div>
+
+                        <!-- Numéro WhatsApp -->
+                        <div class="form-group">
+                            <label for="resWhatsapp">
+                                <i class="fab fa-whatsapp"></i> Numéro WhatsApp *
+                            </label>
+                            <input type="tel" id="resWhatsapp" name="whatsapp" 
+                                   placeholder="+237 692 014 643" required>
+                        </div>
+
+                        <!-- Service souhaité -->
+                        <div class="form-group">
+                            <label for="resService">
+                                <i class="fas fa-concierge-bell"></i> Service Souhaité *
+                            </label>
+                            <select id="resService" name="service" required>
+                                <option value="">-- Choisir un service --</option>
+                                <option value="Appartement Meublé">🏢 Appartement Meublé</option>
+                                <option value="Studio Meublé">🏠 Studio Meublé</option>
+                                <option value="Chambre Meublée">🛏 Chambre Meublée</option>
+                                <option value="Suite de Luxe">👑 Suite de Luxe</option>
+                                <option value="Salle de Fête (sans traiteur)">🥂 Salle de Fête (sans traiteur)</option>
+                                <option value="Salle de Fête (avec traiteur)">🍽 Salle de Fête (avec traiteur)</option>
+                                <option value="Piscine">🏊 Piscine</option>
+                                <option value="Restaurant">🍴 Restaurant</option>
+                                <option value="Location de Voiture">🚗 Location de Voiture</option>
+                            </select>
+                        </div>
+
+                        <!-- Dates -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="resDateArrivee">
+                                    <i class="fas fa-calendar-plus"></i> Date d'Arrivée *
+                                </label>
+                                <input type="date" id="resDateArrivee" name="date_arrivee" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="resDateDepart">
+                                    <i class="fas fa-calendar-minus"></i> Date de Départ
+                                </label>
+                                <input type="date" id="resDateDepart" name="date_depart">
+                            </div>
+                        </div>
+
+                        <!-- Message / Précisions -->
+                        <div class="form-group">
+                            <label for="resMessage">
+                                <i class="fas fa-comment-alt"></i> Précisions / Demandes Spéciales
+                            </label>
+                            <textarea id="resMessage" name="message" rows="3"
+                                      placeholder="Nombre de personnes, occasions spéciales, besoins particuliers..."></textarea>
+                        </div>
+
+                        <!-- Message de confirmation/erreur -->
+                        <div id="formMessage" class="form-message" style="display:none;"></div>
+
+                        <!-- Bouton de soumission -->
+                        <button type="submit" class="form-submit-btn">
+                            <span>Envoyer ma Réservation</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+
+                        <!-- Lien WhatsApp direct -->
+                        <div class="form-whatsapp-alt">
+                            <span>Ou contactez-nous directement :</span>
+                            <a href="https://wa.me/237692014643?text=Bonjour, je souhaite faire une réservation à Luxe Apartment." 
+                               target="_blank" class="whatsapp-direct-btn">
+                                <i class="fab fa-whatsapp"></i>
+                                Écrire sur WhatsApp
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION LOCALISATION ET CARTE GOOGLE MAPS
+    ============================================================ -->
+    <section id="localisation" class="location-section">
+        <div class="container">
+            <!-- En-tête de section -->
+            <div class="section-header">
+                <div class="section-label">Où Nous Trouver</div>
+                <h2 class="section-title">Notre <em>Localisation</em></h2>
+                <p class="section-subtitle">
+                    Nous sommes situés au cœur de Douala, facilement accessible depuis tous les quartiers
+                </p>
+                <div class="section-ornament">
+                    <div class="ornament-line"></div>
+                    <span class="ornament-diamond">◆</span>
+                    <div class="ornament-line"></div>
+                </div>
+            </div>
+
+            <div class="location-wrapper">
+                <!-- Informations de localisation -->
+                <div class="location-info">
+                    <div class="location-address-card">
+                        <div class="location-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="location-details">
+                            <h4>Adresse</h4>
+                            <p>Carrefour Abou de Bangui<br>
+                               <strong>Douala, Cameroun</strong></p>
+                        </div>
+                    </div>
+                    <div class="location-address-card">
+                        <div class="location-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="location-details">
+                            <h4>WhatsApp & Téléphone</h4>
+                            <!-- Remplacez par le vrai numéro -->
+                            <a href="https://wa.me/237692014643" target="_blank">+237 692 014 643</a>
+                        </div>
+                    </div>
+                    <div class="location-address-card">
+                        <div class="location-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="location-details">
+                            <h4>Disponibilité</h4>
+                            <p>24h/24 — 7j/7<br>
+                               Réception permanente</p>
+                        </div>
+                    </div>
+                    <!-- Bouton Google Maps externe -->
+                    <a href="https://www.google.com/maps/search/Carrefour+Abou+de+Bangui,+Douala,+Cameroun" 
+                       target="_blank" class="maps-external-btn">
+                        <i class="fas fa-directions"></i>
+                        Obtenir l'Itinéraire
+                    </a>
+                </div>
+
+                <!-- Carte Google Maps intégrée (iframe en temps réel) -->
+                <div class="location-map">
+                    <div class="map-frame">
+                        <!--
+                            CARTE GOOGLE MAPS EN TEMPS RÉEL
+                            Coordonnées : Carrefour Abou de Bangui, Douala, Cameroun
+                            Latitude approximative : 4.0511, Longitude : 9.7679
+                            NOTE : Pour une carte précise, remplacez l'URL par votre lien Google Maps embed.
+                        -->
+                        <iframe
+                            id="googleMapEmbed"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15923.123456789!2d9.7679!3d4.0511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1061286e0e1c0001%3A0x1234567890abcdef!2sDouala%2C%20Cameroun!5e0!3m2!1sfr!2scm!4v1700000000000!5m2!1sfr!2scm"
+                            width="100%"
+                            height="450"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Localisation Luxe Apartment - Douala, Cameroun">
+                        </iframe>
+                        <!-- Badge sur la carte -->
+                        <div class="map-badge">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Luxe Apartment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION CONTACT & WHATSAPP
+    ============================================================ -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-inner">
+                <div class="contact-text">
+                    <div class="section-label">Nous Contacter</div>
+                    <h2 class="section-title">Parlons de<br><em>Votre Projet</em></h2>
+                    <p>Notre équipe est disponible 24h/24 pour répondre à toutes vos questions et vous accompagner dans votre réservation.</p>
+                </div>
+                <!-- Cartes de contact -->
+                <div class="contact-cards">
+                    <!-- WhatsApp principal -->
+                    <a href="https://wa.me/237+237692014643" target="_blank" class="contact-card contact-card--whatsapp">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <span class="contact-type">WhatsApp Principal</span>
+                            <!-- Remplacez par le vrai numéro -->
+                            <span class="contact-value">+237 692 014 643</span>
+                            <span class="contact-hint">Cliquez pour chatter</span>
+                        </div>
+                        <i class="fas fa-arrow-right contact-card-arrow"></i>
+                    </a>
+                    <!-- Adresse -->
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <span class="contact-type">Adresse</span>
+                            <span class="contact-value">Carrefour Abou de Bangui</span>
+                            <span class="contact-hint">Douala, Cameroun</span>
+                        </div>
+                    </div>
+                    <!-- Horaires -->
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <span class="contact-type">Horaires</span>
+                            <span class="contact-value">24h/24 — 7j/7</span>
+                            <span class="contact-hint">Toujours disponible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PIED DE PAGE (Footer)
+    ============================================================ -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Colonne 1 : Logo et présentation -->
+                <div class="footer-col footer-col--brand">
+                    <div class="footer-logo">
+                        <span class="footer-logo-l">L</span>
+                        <span class="footer-logo-rest">UXE</span>
+                        <span class="footer-logo-apt">APARTMENT</span>
+                    </div>
+                    <p class="footer-tagline">By Résidence Meli</p>
+                    <p class="footer-desc">
+                        Votre résidence de luxe à Douala, Cameroun. 
+                        Appartements meublés, événements et bien plus encore.
+                    </p>
+                    <!-- Réseaux sociaux (à compléter avec vrais liens) -->
+                    <div class="footer-socials">
+                        <a href="https://wa.me/237+237692014643" class="footer-social" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1B46WxKgj7/" class="footer-social" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/lux.appartment?igsh=MXNmeDVqNjUyMTM5Nw%3D%3D&utm_source=qr" class="footer-social" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne 2 : Services -->
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Nos Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#appartements">Appartements Meublés</a></li>
+                        <li><a href="#studios">Studios Meublés</a></li>
+                        <li><a href="#chambres">Chambres Meublées</a></li>
+                        <li><a href="#suites">Suites de Luxe</a></li>
+                        <li><a href="#salle-fete">Salle de Fête</a></li>
+                        <li><a href="#piscine">Piscine</a></li>
+                        <li><a href="#restaurant">Restaurant</a></li>
+                        <li><a href="#voitures">Location de Voitures</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 : Informations -->
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Informations</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">À Propos</a></li>
+                        <li><a href="#reservation">Réservation</a></li>
+                        <li><a href="#localisation">Localisation</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4 : Contact rapide -->
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Contact Rapide</h4>
+                    <div class="footer-contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Carrefour Abou de Bangui, Douala</p>
+                        <!-- Remplacez par le vrai numéro WhatsApp -->
+                        <p><i class="fab fa-whatsapp"></i> 
+                            <a href="https://wa.me/237XXXXXXXXX">+237 XXX XXX XXX</a>
+                        </p>
+                        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+                    </div>
+                    <!-- Bouton réservation footer -->
+                    <a href="#reservation" class="footer-reserve-btn">
+                        <i class="fas fa-calendar-check"></i>
+                        Réserver Maintenant
+                    </a>
+                </div>
+            </div>
+
+            <!-- Barre de copyright -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-line"></div>
+                <div class="footer-bottom-content">
+                    <p>© 2026 <strong>Luxe Apartment by Résidence Meli</strong> — Tous droits réservés</p>
+                    <p>Douala, Cameroun · Conçu avec excellence</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         BOUTON FLOTTANT WHATSAPP (toujours visible)
+    ============================================================ -->
+    <a href="https://wa.me/237692014643?text=Bonjour Luxe Apartment, je souhaite avoir des informations." 
+       target="_blank" 
+       class="whatsapp-float" 
+       title="Nous contacter sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-float-tooltip">Chatter sur WhatsApp</span>
+    </a>
+
+    <!-- ============================================================
+         BOUTON RETOUR EN HAUT
+    ============================================================ -->
+    <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()" title="Retour en haut">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ============================================================
+         NOTIFICATION TOAST (messages système)
+    ============================================================ -->
+    <div id="toastNotif" class="toast-notif" style="display:none;">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span id="toastMessage">Message ici</span>
+    </div>
+
+    <!-- ============================================================
+         SCRIPT JAVASCRIPT PRINCIPAL
+    ============================================================ -->
+    <script src="script.js"></script>
+
+</body>
+</html>

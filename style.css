@@ -1,0 +1,3423 @@
+/* ================================================================
+   LUXE APARTMENT — By Résidence Meli
+   Feuille de Style Principale — style.css
+   Auteur : Développement Web
+   Description : Styles complets du site immobilier de luxe
+   Inspiration : Sites immobiliers français haut de gamme
+================================================================ */
+
+
+/* ================================================================
+   1. VARIABLES CSS — Palette et tokens de design
+================================================================ */
+:root {
+    /* --- Couleurs Principales --- */
+    --color-black:       #0a0a0a;          /* Fond principal très sombre */
+    --color-dark:        #111111;          /* Fond secondaire sombre */
+    --color-dark-2:      #1a1a1a;          /* Fond tertiaire */
+    --color-dark-3:      #222222;          /* Cartes sombres */
+
+    /* --- Or et Dorure (couleurs signature) --- */
+    --color-gold:        #C9A84C;          /* Or principal */
+    --color-gold-light:  #E8C97A;          /* Or clair (highlights) */
+    --color-gold-dark:   #9B7B2C;          /* Or foncé (ombres) */
+    --color-gold-pale:   #F5E6C0;          /* Or très clair (textes dorés clairs) */
+
+    /* --- Argent / Blanc --- */
+    --color-white:       #FFFFFF;
+    --color-off-white:   #F5F0E8;          /* Blanc chaud */
+    --color-silver:      #C0C0C0;          /* Argent */
+    --color-silver-light:#E8E8E8;          /* Argent clair */
+    --color-gray:        #888888;          /* Gris neutre */
+    --color-gray-light:  #BBBBBB;          /* Gris clair */
+
+    /* --- Accents --- */
+    --color-accent:      #8B6914;          /* Accent brun doré */
+    --color-success:     #4CAF82;          /* Vert succès */
+    --color-error:       #E05252;          /* Rouge erreur */
+    --color-whatsapp:    #25D366;          /* Vert WhatsApp */
+
+    /* --- Gradients Signature --- */
+    --gradient-gold:     linear-gradient(135deg, #C9A84C 0%, #E8C97A 50%, #C9A84C 100%);
+    --gradient-gold-v:   linear-gradient(180deg, #E8C97A 0%, #C9A84C 100%);
+    --gradient-dark:     linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+    --gradient-hero:     linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(26,26,26,0.85) 100%);
+    --gradient-card:     linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.95) 100%);
+
+    /* --- Typographie --- */
+    --font-display:      'Cormorant Garamond', 'Playfair Display', Georgia, serif;  /* Serif élégant */
+    --font-heading:      'Playfair Display', Georgia, serif;
+    --font-body:         'Montserrat', sans-serif;                                   /* Sans-serif moderne */
+
+    /* --- Espacements --- */
+    --space-xs:   0.5rem;
+    --space-sm:   1rem;
+    --space-md:   2rem;
+    --space-lg:   4rem;
+    --space-xl:   6rem;
+    --space-xxl:  10rem;
+
+    /* --- Bordures et Ombres --- */
+    --border-gold:      1px solid rgba(201, 168, 76, 0.3);
+    --border-gold-full: 1px solid var(--color-gold);
+    --shadow-gold:      0 0 30px rgba(201, 168, 76, 0.2);
+    --shadow-card:      0 20px 60px rgba(0, 0, 0, 0.5);
+    --shadow-deep:      0 30px 80px rgba(0, 0, 0, 0.7);
+
+    /* --- Rayons de bordure --- */
+    --radius-sm:   4px;
+    --radius-md:   8px;
+    --radius-lg:   16px;
+    --radius-xl:   24px;
+    --radius-full: 9999px;
+
+    /* --- Transitions --- */
+    --transition-fast:   0.2s ease;
+    --transition-mid:    0.4s ease;
+    --transition-slow:   0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    /* --- Z-index --- */
+    --z-below:    -1;
+    --z-base:      0;
+    --z-above:     10;
+    --z-modal:     100;
+    --z-overlay:   200;
+    --z-toast:     300;
+    --z-cursor:    9999;
+}
+
+
+/* ================================================================
+   2. RESET ET BASE
+================================================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;         /* Scroll fluide entre sections */
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--color-black);
+    color: var(--color-off-white);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;                    /* Curseur personnalisé activé */
+}
+
+/* Curseur par défaut sur mobile (curseur perso désactivé) */
+@media (max-width: 1024px) {
+    body { cursor: auto; }
+    .cursor-dot, .cursor-ring { display: none !important; }
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-fast);
+}
+
+ul { list-style: none; }
+
+/* Sélection de texte avec couleur dorée */
+::selection {
+    background: var(--color-gold);
+    color: var(--color-black);
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-dark); }
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-gold);
+    border-radius: var(--radius-full);
+}
+
+
+/* ================================================================
+   3. UTILITAIRES GLOBAUX
+================================================================ */
+
+/* Conteneur centré */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+/* En-têtes de sections */
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+/* Étiquette de section (petite ligne au-dessus du titre) */
+.section-label {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--space-sm);
+    display: block;
+}
+
+.section-label.light {
+    color: var(--color-gold-light);
+}
+
+/* Titre de section principal */
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--color-off-white);
+    margin-bottom: var(--space-sm);
+}
+
+.section-title.light {
+    color: var(--color-white);
+}
+
+/* Italique doré dans les titres */
+.section-title em {
+    font-style: italic;
+    color: var(--color-gold-light);
+    font-weight: 400;
+}
+
+/* Sous-titre de section */
+.section-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--color-gray);
+    max-width: 600px;
+    margin: 0 auto var(--space-md);
+    line-height: 1.8;
+}
+
+/* Ornement décoratif (ligne + diamant) */
+.section-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+.ornament-line {
+    width: 80px;
+    height: 1px;
+    background: var(--gradient-gold);
+}
+
+.ornament-diamond {
+    color: var(--color-gold);
+    font-size: 0.8rem;
+}
+
+
+/* ================================================================
+   4. CURSEUR PERSONNALISÉ
+================================================================ */
+
+/* Point central du curseur */
+.cursor-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--color-gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    transform: translate(-50%, -50%);
+    transition: width 0.15s, height 0.15s, background 0.15s;
+}
+
+/* Anneau autour du curseur */
+.cursor-ring {
+    position: fixed;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid rgba(201, 168, 76, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, border-color 0.3s;
+}
+
+/* Agrandissement au survol des liens */
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+    width: 48px;
+    height: 48px;
+    border-color: var(--color-gold);
+}
+
+
+/* ================================================================
+   5. PRELOADER (Écran de chargement)
+================================================================ */
+
+/* Fond du preloader */
+.preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--color-black);
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Contenu du preloader */
+.preloader-inner {
+    text-align: center;
+    animation: preloaderPulse 1.5s ease-in-out infinite;
+}
+
+/* Logo animé */
+.preloader-logo {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+/* Grande lettre L en or */
+.pre-l {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 6rem;
+    font-weight: 700;
+    animation: goldShimmer 2s ease-in-out infinite;
+}
+
+/* Reste du texte "UXE" en argent */
+.pre-text {
+    color: var(--color-silver);
+    font-weight: 300;
+}
+
+/* Ligne animée sous le logo */
+.preloader-line {
+    width: 0;
+    height: 1px;
+    background: var(--gradient-gold);
+    margin: 1rem auto;
+    animation: expandLine 1.8s ease-in-out infinite;
+}
+
+.preloader-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--color-gray);
+}
+
+@keyframes preloaderPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(0.98); }
+}
+
+@keyframes expandLine {
+    0% { width: 0; }
+    50% { width: 200px; }
+    100% { width: 0; }
+}
+
+@keyframes goldShimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.3); }
+}
+
+
+/* ================================================================
+   6. MODAL ADMIN (interface de connexion)
+================================================================ */
+
+/* Fond flou derrière le modal */
+.admin-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.admin-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+/* Boîte du modal */
+.admin-modal-box {
+    position: relative;
+    width: 420px;
+    max-width: 90vw;
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    animation: slideUp 0.4s ease;
+    box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(201, 168, 76, 0.2);
+}
+
+/* En-tête du modal */
+.admin-modal-header {
+    background: linear-gradient(135deg, var(--color-dark), var(--color-dark-3));
+    padding: 2rem;
+    text-align: center;
+    border-bottom: var(--border-gold);
+    position: relative;
+}
+
+.admin-modal-logo {
+    font-size: 2rem;
+    color: var(--color-gold);
+    margin-bottom: 0.5rem;
+}
+
+.admin-modal-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--color-off-white);
+}
+
+.admin-modal-header p {
+    font-size: 0.75rem;
+    color: var(--color-gray);
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+}
+
+/* Bouton fermer le modal */
+.admin-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--color-gray);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color var(--transition-fast);
+}
+
+.admin-modal-close:hover { color: var(--color-gold); }
+
+/* Corps du modal */
+.admin-modal-body {
+    padding: 2rem;
+}
+
+/* Groupes de champs du formulaire admin */
+.admin-form-group {
+    margin-bottom: 1.25rem;
+}
+
+.admin-form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 0.5rem;
+}
+
+.admin-form-group label i {
+    margin-right: 0.4rem;
+}
+
+.admin-form-group input {
+    width: 100%;
+    background: var(--color-dark);
+    border: var(--border-gold);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    color: var(--color-off-white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.admin-form-group input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 15px rgba(201, 168, 76, 0.15);
+}
+
+/* Message d'erreur de connexion */
+.admin-error {
+    background: rgba(224, 82, 82, 0.1);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--color-error);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* Bouton de connexion admin */
+.admin-login-btn {
+    width: 100%;
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.admin-login-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+
+/* ================================================================
+   7. PANNEAU ADMIN (tableau de bord)
+================================================================ */
+
+/* Barre du panneau admin (fixée en haut) */
+.admin-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-overlay);
+    background: var(--color-dark);
+    border-bottom: 2px solid var(--color-gold);
+    box-shadow: 0 4px 20px rgba(201, 168, 76, 0.2);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+/* En-tête du panneau admin */
+.admin-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--space-md);
+    background: var(--color-black);
+    border-bottom: var(--border-gold);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.admin-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    letter-spacing: 0.05em;
+}
+
+.admin-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Badge statistique de visites */
+.admin-stat-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--color-gray-light);
+    padding: 0.4rem 0.8rem;
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-full);
+}
+
+.admin-stat-badge i { color: var(--color-gold); }
+.admin-stat-badge strong { color: var(--color-gold-light); }
+
+/* Bouton déconnexion */
+.admin-logout-btn {
+    background: transparent;
+    border: 1px solid var(--color-error);
+    color: var(--color-error);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.admin-logout-btn:hover {
+    background: var(--color-error);
+    color: var(--color-white);
+}
+
+/* Corps du panneau admin */
+.admin-panel-body {
+    padding: var(--space-sm) var(--space-md);
+}
+
+/* Onglets du tableau de bord */
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: var(--space-sm);
+    flex-wrap: wrap;
+    border-bottom: var(--border-gold);
+    padding-bottom: 0.5rem;
+}
+
+.admin-tab {
+    background: transparent;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    color: var(--color-gray);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Onglet actif */
+.admin-tab.active,
+.admin-tab:hover {
+    background: rgba(201, 168, 76, 0.15);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+/* Contenu des onglets (masqué par défaut) */
+.admin-tab-content {
+    display: none;
+    padding: 1rem 0;
+    animation: fadeIn 0.3s ease;
+}
+
+.admin-tab-content.active { display: block; }
+
+.admin-tab-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--color-off-white);
+    margin-bottom: 0.25rem;
+}
+
+.admin-hint {
+    font-size: 0.8rem;
+    color: var(--color-gray);
+    margin-bottom: 1rem;
+}
+
+/* Sélecteur de service admin */
+.admin-service-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 600px;
+}
+
+/* Select admin */
+.admin-select, .admin-input {
+    background: var(--color-dark);
+    border: var(--border-gold);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 1rem;
+    color: var(--color-off-white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    width: 100%;
+}
+
+.admin-select:focus, .admin-input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+}
+
+/* Zone de dépôt de fichiers */
+.admin-upload-zone {
+    border: 2px dashed rgba(201, 168, 76, 0.4);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: rgba(201, 168, 76, 0.03);
+}
+
+.admin-upload-zone:hover {
+    border-color: var(--color-gold);
+    background: rgba(201, 168, 76, 0.08);
+}
+
+.admin-upload-zone i {
+    font-size: 2.5rem;
+    color: var(--color-gold);
+    margin-bottom: 0.5rem;
+}
+
+.admin-upload-zone p {
+    font-size: 0.9rem;
+    color: var(--color-off-white);
+    margin-bottom: 0.25rem;
+}
+
+.admin-upload-zone span {
+    font-size: 0.75rem;
+    color: var(--color-gray);
+}
+
+/* Bouton upload */
+.admin-upload-btn {
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: filter var(--transition-fast);
+    width: fit-content;
+}
+
+.admin-upload-btn:hover { filter: brightness(1.15); }
+
+/* Grille de prévisualisation des photos */
+.admin-photo-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.admin-photo-preview-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: var(--border-gold);
+}
+
+.admin-photo-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Bouton supprimer photo */
+.admin-photo-delete {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--color-error);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Grille des prix admin */
+.admin-prices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-price-item {
+    background: var(--color-dark);
+    border: var(--border-gold);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+}
+
+.admin-price-item label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-gold);
+    margin-bottom: 0.6rem;
+}
+
+.admin-price-input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-price-input-group .admin-input {
+    flex: 1;
+}
+
+.admin-price-unit {
+    font-size: 0.72rem;
+    color: var(--color-gray);
+    white-space: nowrap;
+}
+
+/* Bouton enregistrer prix */
+.admin-save-btn {
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: filter var(--transition-fast);
+}
+
+.admin-save-btn:hover { filter: brightness(1.15); }
+
+/* Barre de filtre réservations */
+.admin-filter-bar {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.admin-filter-btn {
+    background: transparent;
+    border: var(--border-gold);
+    color: var(--color-gold);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background var(--transition-fast);
+}
+
+.admin-filter-btn:hover { background: rgba(201, 168, 76, 0.15); }
+
+/* Tableau des réservations */
+.admin-reservations-table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-reservations-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.admin-reservations-table th {
+    background: var(--color-dark);
+    color: var(--color-gold);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: var(--border-gold);
+}
+
+.admin-reservations-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--color-gray-light);
+}
+
+.admin-reservations-table tr:hover td {
+    background: rgba(201, 168, 76, 0.05);
+}
+
+.admin-empty {
+    text-align: center;
+    color: var(--color-gray);
+    font-style: italic;
+    padding: 2rem !important;
+}
+
+/* Grille de statistiques */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.admin-stat-card {
+    background: var(--color-dark);
+    border: var(--border-gold);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-stat-card > i {
+    font-size: 1.8rem;
+    color: var(--color-gold);
+    flex-shrink: 0;
+}
+
+.admin-stat-card > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-off-white);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.72rem;
+    color: var(--color-gray);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+
+/* ================================================================
+   8. BARRE DE NAVIGATION
+================================================================ */
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    padding: 0;
+    transition: background var(--transition-mid), padding var(--transition-mid),
+                box-shadow var(--transition-mid);
+}
+
+/* Navbar transparente au début, s'opacifie au scroll */
+.main-header.scrolled {
+    background: rgba(10, 10, 10, 0.97);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 2px 30px rgba(0,0,0,0.5), 0 1px 0 rgba(201,168,76,0.2);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    gap: 1rem;
+}
+
+/* ---- Logo ---- */
+.nav-logo {
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    line-height: 1;
+}
+
+/* Grande lettre L dorée */
+.logo-l {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    transition: filter var(--transition-fast);
+}
+
+.nav-logo:hover .logo-l { filter: brightness(1.3); }
+
+/* "UXE" en argent */
+.logo-rest {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--color-silver);
+    letter-spacing: 0.05em;
+}
+
+/* "APARTMENT" */
+.logo-sub {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.1rem;
+}
+
+.logo-sub span {
+    font-family: var(--font-body);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+}
+
+.logo-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gradient-gold);
+    min-width: 20px;
+}
+
+/* "By Résidence Meli" */
+.logo-byline {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-style: italic;
+    color: var(--color-gray);
+    display: block;
+    letter-spacing: 0.05em;
+}
+
+/* Indicateur de clics (invisible, pour debug) */
+.click-indicator {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    color: transparent;
+    pointer-events: none;
+}
+
+/* ---- Liens de navigation ---- */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+}
+
+.nav-links > li {
+    position: relative;
+}
+
+/* Lien nav standard */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gray-light);
+    transition: color var(--transition-fast);
+    white-space: nowrap;
+}
+
+/* Ligne dorée sous le lien au survol */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 1rem;
+    right: 1rem;
+    height: 1px;
+    background: var(--gradient-gold);
+    transform: scaleX(0);
+    transition: transform var(--transition-mid);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--color-gold-light);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.nav-link i { font-size: 0.6rem; }
+
+/* ---- Menu déroulant ---- */
+.nav-dropdown { position: relative; }
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0;
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all var(--transition-mid);
+    box-shadow: var(--shadow-card);
+    z-index: 100;
+    list-style: none;
+}
+
+/* Affichage au survol */
+.nav-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--color-gray-light);
+    transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.dropdown-menu li a i {
+    color: var(--color-gold);
+    width: 16px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.dropdown-menu li a:hover {
+    color: var(--color-gold-light);
+    background: rgba(201, 168, 76, 0.08);
+}
+
+/* ---- Actions de navigation ---- */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* Bouton WhatsApp nav */
+.nav-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(37, 211, 102, 0.4);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-whatsapp);
+    letter-spacing: 0.05em;
+    transition: all var(--transition-fast);
+}
+
+.nav-whatsapp:hover {
+    background: rgba(37, 211, 102, 0.1);
+    border-color: var(--color-whatsapp);
+}
+
+.nav-whatsapp i { font-size: 1rem; }
+
+/* Bouton réserver nav */
+.nav-reserve-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-reserve-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+/* ---- Hamburger (mobile) ---- */
+.nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-gold);
+    border-radius: 2px;
+    transition: all var(--transition-mid);
+}
+
+/* Animation hamburger actif */
+.nav-hamburger.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.nav-hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+.nav-hamburger.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ================================================================
+   9. SECTION HERO
+================================================================ */
+
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Fond du hero avec image (placeholder : dégradé sombre) */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    /*
+        NOTE : Remplacez cette couleur de fond par une vraie photo de la résidence.
+        Exemple : background-image: url('assets/hero-bg.jpg');
+    */
+    background-color: #0d0d0d;
+    background-image:
+        radial-gradient(ellipse at 30% 40%, rgba(201, 168, 76, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 60%, rgba(201, 168, 76, 0.03) 0%, transparent 50%);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;            /* Effet parallaxe */
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-hero);
+}
+
+/* Particules dorées (canvas/divs générés par JS) */
+.hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Chaque particule est un point doré */
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--color-gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle var(--duration, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) translateX(var(--x-drift, 0px));
+    }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) translateX(var(--x-drift, 0px));
+    }
+}
+
+/* Contenu central du hero */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 2rem var(--space-md);
+    padding-top: 100px;   /* Espace pour la navbar fixe */
+}
+
+/* Badge "Résidence d'Excellence" */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1.5rem;
+    border: var(--border-gold);
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    background: rgba(201, 168, 76, 0.06);
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease both;
+    backdrop-filter: blur(4px);
+}
+
+.badge-star {
+    font-size: 0.6rem;
+    color: var(--color-gold-light);
+}
+
+/* Titre hero */
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title-line {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    color: var(--color-silver);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: fadeInDown 0.9s ease 0.1s both;
+}
+
+/* Titre principal massif */
+.hero-title-main {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 700;
+    line-height: 0.9;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+    animation: fadeInUp 1s ease 0.2s both;
+}
+
+.hero-title-sub {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--color-off-white);
+    letter-spacing: 0.08em;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+/* Description hero */
+.hero-description {
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    color: var(--color-gray-light);
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-description em {
+    font-style: italic;
+    color: var(--color-gold);
+    font-size: 0.9em;
+}
+
+/* Boutons d'action hero */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+/* Bouton primaire (doré) */
+.hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all var(--transition-mid);
+    box-shadow: 0 8px 30px rgba(201, 168, 76, 0.3);
+}
+
+.hero-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(201, 168, 76, 0.45);
+    filter: brightness(1.1);
+}
+
+/* Bouton secondaire (contour) */
+.hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    color: var(--color-gold-light);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+    background: rgba(201, 168, 76, 0.05);
+    transition: all var(--transition-mid);
+}
+
+.hero-btn-secondary:hover {
+    background: rgba(201, 168, 76, 0.12);
+    border-color: var(--color-gold);
+    transform: translateY(-3px);
+}
+
+/* Stats dans le hero */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-gold-light);
+    line-height: 1;
+}
+
+.hero-stat-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gray);
+}
+
+.hero-stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(201, 168, 76, 0.3);
+}
+
+/* Indicateur de scroll */
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+    animation: fadeInUp 1.5s ease 1s both;
+}
+
+.scroll-mouse {
+    width: 22px;
+    height: 36px;
+    border: 2px solid rgba(201, 168, 76, 0.5);
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+}
+
+.scroll-wheel {
+    width: 3px;
+    height: 8px;
+    background: var(--color-gold);
+    border-radius: 2px;
+    animation: scrollWheel 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(12px); opacity: 0; }
+}
+
+.hero-scroll-indicator span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-gray);
+}
+
+
+/* ================================================================
+   10. BANDE DORÉE DÉFILANTE (ticker)
+================================================================ */
+
+.gold-ribbon {
+    background: var(--gradient-gold);
+    overflow: hidden;
+    padding: 0.7rem 0;
+}
+
+.gold-ribbon-inner {
+    display: flex;
+    gap: 2rem;
+    animation: ribbonScroll 25s linear infinite;
+    white-space: nowrap;
+}
+
+.gold-ribbon-inner span {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-black);
+    flex-shrink: 0;
+}
+
+@keyframes ribbonScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+
+/* ================================================================
+   11. SECTION ABOUT
+================================================================ */
+
+.about-section {
+    padding: var(--space-xl) 0;
+    background: var(--color-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de fond décoratif */
+.about-section::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Grille about : texte + image */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+}
+
+.about-text .section-label { text-align: left; }
+.about-text .section-title { text-align: left; }
+
+.about-desc {
+    font-size: 0.95rem;
+    color: var(--color-gray-light);
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+}
+
+.about-desc strong { color: var(--color-gold-light); }
+
+/* Chiffres clés */
+.about-numbers {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: var(--border-gold);
+}
+
+.about-number {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.number-val {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    line-height: 1;
+}
+
+.number-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-gray);
+}
+
+/* Cadre visuel about */
+.about-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-img-frame {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4/5;
+}
+
+/* Placeholder image about */
+.about-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: rgba(201, 168, 76, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-img-placeholder i {
+    font-size: 4rem;
+}
+
+.about-img-placeholder span {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--color-gray);
+}
+
+/* Badge flottant sur l'image */
+.about-img-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border-radius: var(--radius-full);
+    width: 110px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+}
+
+.about-img-badge i { font-size: 1.5rem; }
+
+.about-img-badge span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+
+
+/* ================================================================
+   12. SECTION SERVICES
+================================================================ */
+
+.services-section {
+    padding: var(--space-xl) 0;
+    background: var(--color-black);
+    position: relative;
+}
+
+/* Fond décoratif */
+.services-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.03) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.02) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Grille des services : 4 colonnes sur desktop */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+/* Carte de service */
+.service-card {
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition-mid), box-shadow var(--transition-mid),
+                border-color var(--transition-mid);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+}
+
+/* Effet hover sur la carte */
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-gold), var(--shadow-card);
+    border-color: var(--color-gold);
+}
+
+/* Badge "Premium" sur la carte suite */
+.service-card--featured {
+    border-color: var(--color-gold);
+    box-shadow: var(--shadow-gold);
+}
+
+.service-card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.1em;
+    z-index: 5;
+}
+
+/* Icône du service */
+.service-icon {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 36px;
+    height: 36px;
+    background: rgba(201, 168, 76, 0.15);
+    border: var(--border-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.service-icon i {
+    font-size: 0.9rem;
+    color: var(--color-gold);
+}
+
+/* Galerie de photos dans la carte */
+.service-img-gallery {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+    background: var(--color-dark-3);
+}
+
+/* Image principale de la galerie */
+.gallery-main {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.service-card:hover .gallery-main img {
+    transform: scale(1.08);
+}
+
+/* Placeholder avant que l'admin ajoute des photos */
+.gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: rgba(201, 168, 76, 0.25);
+    background: linear-gradient(135deg, var(--color-dark-3) 0%, var(--color-dark-2) 100%);
+}
+
+.gallery-placeholder i { font-size: 2.5rem; }
+.gallery-placeholder span {
+    font-size: 0.75rem;
+    color: var(--color-gray);
+    letter-spacing: 0.1em;
+}
+
+/* Miniatures de la galerie (bande horizontale) */
+.gallery-thumbs {
+    display: flex;
+    gap: 3px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 3px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    overflow-x: auto;
+    scrollbar-width: none;     /* Masque la scrollbar */
+}
+
+.gallery-thumbs::-webkit-scrollbar { display: none; }
+
+.gallery-thumb {
+    width: 36px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity var(--transition-fast), border var(--transition-fast);
+    border: 1px solid transparent;
+}
+
+.gallery-thumb:hover,
+.gallery-thumb.active {
+    opacity: 1;
+    border-color: var(--color-gold);
+}
+
+/* Informations du service sous la galerie */
+.service-info {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.service-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-off-white);
+    line-height: 1.2;
+}
+
+.service-info p {
+    font-size: 0.82rem;
+    color: var(--color-gray);
+    line-height: 1.7;
+    flex: 1;
+}
+
+/* Affichage du prix */
+.service-price {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0.25rem 0;
+}
+
+.price-on-request {
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--color-gray);
+}
+
+/* Prix défini par l'admin */
+.price-value {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    line-height: 1;
+}
+
+.price-unit {
+    font-size: 0.7rem;
+    color: var(--color-gray);
+    align-self: flex-end;
+    padding-bottom: 2px;
+}
+
+/* Équipements du service (icônes) */
+.service-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+}
+
+.service-features span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.68rem;
+    color: var(--color-gray);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-full);
+    padding: 0.2rem 0.6rem;
+}
+
+.service-features i {
+    color: var(--color-gold);
+    font-size: 0.6rem;
+}
+
+/* Bouton réserver la carte service */
+.service-book-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    background: transparent;
+    border-top: var(--border-gold);
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all var(--transition-fast);
+}
+
+.service-book-btn:hover {
+    background: var(--gradient-gold);
+    color: var(--color-black);
+}
+
+.service-book-btn i { font-size: 0.7rem; }
+
+
+/* ================================================================
+   13. SECTION RÉSERVATION
+================================================================ */
+
+.reservation-section {
+    padding: var(--space-xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fond décoratif de la section réservation */
+.reservation-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0d0b08 0%, #1a1508 50%, #0d0b08 100%);
+}
+
+.reservation-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(ellipse at 10% 50%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 50%, rgba(201,168,76,0.05) 0%, transparent 50%);
+}
+
+/* Grille : texte gauche + formulaire droit */
+.reservation-wrapper {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+}
+
+/* Côté gauche : informations */
+.reservation-text {
+    color: var(--color-off-white);
+}
+
+.reservation-text p {
+    font-size: 0.95rem;
+    color: rgba(245, 240, 232, 0.7);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+}
+
+/* Bloc WhatsApp dans la section réservation */
+.reservation-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: rgba(37, 211, 102, 0.08);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    border-radius: var(--radius-md);
+    margin-bottom: 2rem;
+}
+
+.reservation-whatsapp i {
+    font-size: 2.5rem;
+    color: var(--color-whatsapp);
+    flex-shrink: 0;
+}
+
+.reservation-whatsapp div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.reservation-whatsapp span {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.6);
+}
+
+.reservation-whatsapp a {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-whatsapp);
+    transition: filter var(--transition-fast);
+}
+
+.reservation-whatsapp a:hover { filter: brightness(1.2); }
+
+/* Avantages de la réservation */
+.reservation-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.reservation-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.8);
+}
+
+.reservation-benefits li i {
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* Carte formulaire */
+.reservation-form-card {
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-deep);
+}
+
+.reservation-form-header {
+    background: linear-gradient(135deg, var(--color-dark), rgba(201,168,76,0.08));
+    border-bottom: var(--border-gold);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.reservation-form-header i {
+    font-size: 1.5rem;
+    color: var(--color-gold);
+}
+
+.reservation-form-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--color-off-white);
+}
+
+/* Le formulaire lui-même */
+.reservation-form {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Groupe de champ */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Champs texte et select du formulaire */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: var(--color-dark);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    color: var(--color-off-white);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    width: 100%;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--color-gray);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.12);
+}
+
+/* Options du select */
+.form-group select option {
+    background: var(--color-dark-2);
+    color: var(--color-off-white);
+}
+
+/* Deux colonnes dans le formulaire (dates) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Textarea */
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Message de succès/erreur du formulaire */
+.form-message {
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+.form-message.success {
+    background: rgba(76, 175, 130, 0.12);
+    border: 1px solid var(--color-success);
+    color: var(--color-success);
+}
+
+.form-message.error {
+    background: rgba(224, 82, 82, 0.12);
+    border: 1px solid var(--color-error);
+    color: var(--color-error);
+}
+
+/* Bouton soumettre le formulaire */
+.form-submit-btn {
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 1rem 2rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    transition: all var(--transition-mid);
+    box-shadow: 0 6px 20px rgba(201, 168, 76, 0.25);
+    width: 100%;
+}
+
+.form-submit-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201, 168, 76, 0.4);
+}
+
+/* Lien WhatsApp alternatif dans le formulaire */
+.form-whatsapp-alt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.form-whatsapp-alt span {
+    font-size: 0.72rem;
+    color: var(--color-gray);
+}
+
+/* Bouton WhatsApp direct */
+.whatsapp-direct-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.5rem;
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.4);
+    border-radius: var(--radius-full);
+    color: var(--color-whatsapp);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.whatsapp-direct-btn:hover {
+    background: rgba(37, 211, 102, 0.18);
+    border-color: var(--color-whatsapp);
+}
+
+
+/* ================================================================
+   14. SECTION LOCALISATION
+================================================================ */
+
+.location-section {
+    padding: var(--space-xl) 0;
+    background: var(--color-dark);
+}
+
+/* Grille : infos + carte */
+.location-wrapper {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+/* Cartes d'information (adresse, téléphone, horaires) */
+.location-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.location-address-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast);
+}
+
+.location-address-card:hover {
+    border-color: var(--color-gold);
+}
+
+.location-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(201, 168, 76, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.location-icon i {
+    font-size: 1.1rem;
+    color: var(--color-gold);
+}
+
+.location-details h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 0.35rem;
+}
+
+.location-details p {
+    font-size: 0.88rem;
+    color: var(--color-gray-light);
+    line-height: 1.5;
+}
+
+.location-details a {
+    font-size: 0.88rem;
+    color: var(--color-whatsapp);
+    font-weight: 500;
+}
+
+.location-details a:hover { text-decoration: underline; }
+
+/* Bouton itinéraire Google Maps */
+.maps-external-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.5rem;
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: filter var(--transition-fast), transform var(--transition-fast);
+    margin-top: 0.5rem;
+    align-self: flex-start;
+    width: 100%;
+    justify-content: center;
+}
+
+.maps-external-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+/* Cadre de la carte Google Maps */
+.location-map { position: relative; }
+
+.map-frame {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: var(--border-gold);
+    box-shadow: var(--shadow-card);
+}
+
+.map-frame iframe {
+    display: block;
+    width: 100%;
+    border: none;
+}
+
+/* Badge sur la carte */
+.map-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-black);
+    border: var(--border-gold);
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(8px);
+}
+
+.map-badge i { color: var(--color-gold); }
+
+
+/* ================================================================
+   15. SECTION CONTACT
+================================================================ */
+
+.contact-section {
+    padding: var(--space-xl) 0;
+    background: var(--color-black);
+}
+
+.contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-xl);
+    align-items: center;
+}
+
+.contact-text p {
+    font-size: 0.95rem;
+    color: var(--color-gray-light);
+    line-height: 1.9;
+    margin-top: 1rem;
+}
+
+/* Grille de cartes de contact */
+.contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Carte de contact individuelle */
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-mid);
+    cursor: default;
+}
+
+.contact-card--whatsapp {
+    border-color: rgba(37, 211, 102, 0.3);
+    cursor: pointer;
+}
+
+.contact-card--whatsapp:hover {
+    background: rgba(37, 211, 102, 0.06);
+    border-color: var(--color-whatsapp);
+    transform: translateY(-2px);
+}
+
+.contact-card:not(.contact-card--whatsapp):hover {
+    border-color: var(--color-gold);
+}
+
+.contact-card-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(201, 168, 76, 0.1);
+    border: var(--border-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-card--whatsapp .contact-card-icon {
+    background: rgba(37, 211, 102, 0.1);
+    border-color: rgba(37, 211, 102, 0.3);
+}
+
+.contact-card-icon i {
+    font-size: 1.3rem;
+    color: var(--color-gold);
+}
+
+.contact-card--whatsapp .contact-card-icon i {
+    color: var(--color-whatsapp);
+}
+
+.contact-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1;
+}
+
+.contact-type {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gray);
+}
+
+.contact-value {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-off-white);
+}
+
+.contact-hint {
+    font-size: 0.75rem;
+    color: var(--color-gray);
+}
+
+.contact-card-arrow {
+    color: var(--color-gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.contact-card--whatsapp:hover .contact-card-arrow {
+    transform: translateX(4px);
+    color: var(--color-whatsapp);
+}
+
+
+/* ================================================================
+   16. FOOTER
+================================================================ */
+
+.main-footer {
+    background: var(--color-dark);
+    border-top: var(--border-gold);
+    padding-top: var(--space-xl);
+}
+
+/* Grille du footer : 4 colonnes */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 1.5fr;
+    gap: var(--space-lg);
+    padding-bottom: var(--space-lg);
+}
+
+/* Colonne brand du footer */
+.footer-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.1em;
+    margin-bottom: 0.25rem;
+}
+
+.footer-logo-l {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-logo-rest {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--color-silver);
+}
+
+.footer-logo-apt {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    margin-left: 0.5rem;
+    align-self: flex-end;
+    padding-bottom: 4px;
+}
+
+.footer-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--color-gray);
+    margin-bottom: 0.75rem;
+}
+
+.footer-desc {
+    font-size: 0.83rem;
+    color: var(--color-gray);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* Icônes réseaux sociaux */
+.footer-socials {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.footer-social {
+    width: 38px;
+    height: 38px;
+    border: var(--border-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--color-gold);
+    transition: all var(--transition-fast);
+}
+
+.footer-social:hover {
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border-color: var(--color-gold);
+}
+
+/* Titre de colonne footer */
+.footer-col-title {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 1.25rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+}
+
+.footer-col-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 1px;
+    background: var(--gradient-gold);
+}
+
+/* Liens footer */
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.footer-links li a {
+    font-size: 0.85rem;
+    color: var(--color-gray);
+    transition: color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.footer-links li a:hover {
+    color: var(--color-gold-light);
+}
+
+/* Infos de contact dans le footer */
+.footer-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-contact-info p {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.83rem;
+    color: var(--color-gray);
+    line-height: 1.5;
+}
+
+.footer-contact-info i {
+    color: var(--color-gold);
+    font-size: 0.85rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.footer-contact-info a {
+    color: var(--color-gray);
+    transition: color var(--transition-fast);
+}
+
+.footer-contact-info a:hover { color: var(--color-gold-light); }
+
+/* Bouton réserver footer */
+.footer-reserve-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: filter var(--transition-fast);
+}
+
+.footer-reserve-btn:hover { filter: brightness(1.12); }
+
+/* Barre de copyright */
+.footer-bottom {
+    padding: var(--space-md) 0;
+}
+
+.footer-bottom-line {
+    height: 1px;
+    background: var(--gradient-gold);
+    opacity: 0.3;
+    margin-bottom: 1.25rem;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.footer-bottom-content p {
+    font-size: 0.78rem;
+    color: var(--color-gray);
+    line-height: 1.5;
+}
+
+.footer-bottom-content strong { color: var(--color-gold-light); }
+
+
+/* ================================================================
+   17. BOUTON FLOTTANT WHATSAPP
+================================================================ */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    background: var(--color-whatsapp);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--color-white);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    z-index: 80;
+    transition: transform var(--transition-mid), box-shadow var(--transition-mid);
+    animation: whatsappPulse 2.5s ease-in-out infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.12) translateY(-3px);
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+    animation: none;
+}
+
+@keyframes whatsappPulse {
+    0%, 100% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); }
+    50% { box-shadow: 0 8px 40px rgba(37, 211, 102, 0.7), 0 0 0 8px rgba(37, 211, 102, 0.1); }
+}
+
+/* Tooltip sur le bouton WhatsApp */
+.whatsapp-float-tooltip {
+    position: absolute;
+    right: 70px;
+    background: var(--color-dark);
+    border: var(--border-gold);
+    color: var(--color-off-white);
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.whatsapp-float:hover .whatsapp-float-tooltip {
+    opacity: 1;
+}
+
+
+/* ================================================================
+   18. BOUTON RETOUR EN HAUT
+================================================================ */
+
+.scroll-top-btn {
+    position: fixed;
+    bottom: 5.5rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: 50%;
+    color: var(--color-gold);
+    font-size: 0.9rem;
+    cursor: pointer;
+    z-index: 80;
+    display: none;                    /* Masqué jusqu'au scroll */
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.scroll-top-btn:hover {
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border-color: var(--color-gold);
+}
+
+/* Visible après scroll */
+.scroll-top-btn.visible {
+    display: flex;
+}
+
+
+/* ================================================================
+   19. TOAST NOTIFICATION
+================================================================ */
+
+.toast-notif {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--color-dark-2);
+    border: var(--border-gold);
+    border-radius: var(--radius-full);
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--color-off-white);
+    box-shadow: var(--shadow-card);
+    z-index: var(--z-toast);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+    opacity: 0;
+}
+
+.toast-notif.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast-icon {
+    color: var(--color-success);
+    font-size: 1.1rem;
+}
+
+
+/* ================================================================
+   20. ANIMATIONS GLOBALES
+================================================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Classe d'animation au scroll (déclenchée par Intersection Observer) */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Délais d'animation en cascade */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+
+/* ================================================================
+   21. RESPONSIVE — TABLETTE (max 1024px)
+================================================================ */
+
+@media (max-width: 1200px) {
+    /* Services : 2 colonnes */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Footer : 2 colonnes */
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Navbar : masquer les liens, afficher hamburger */
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 300px;
+        background: var(--color-dark-2);
+        border-left: var(--border-gold);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 5rem 2rem 2rem;
+        gap: 0.25rem;
+        overflow-y: auto;
+        z-index: 95;
+        box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+    }
+
+    /* Menu mobile ouvert */
+    .nav-links.open {
+        display: flex;
+        animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+    }
+
+    .nav-links > li { width: 100%; }
+
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 0.75rem 1rem;
+    }
+
+    /* Dropdown mobile : toujours visible */
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        border: none;
+        padding: 0 0 0 1rem;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .nav-hamburger { display: flex; }
+
+    /* Actions nav : cachées sur mobile */
+    .nav-actions { display: none; }
+
+    /* About : une colonne */
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-visual { order: -1; }
+
+    /* Réservation : une colonne */
+    .reservation-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    /* Localisation : une colonne */
+    .location-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contact : une colonne */
+    .contact-inner {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ================================================================
+   22. RESPONSIVE — MOBILE (max 768px)
+================================================================ */
+
+@media (max-width: 768px) {
+    /* Typographie */
+    .section-title { font-size: 2rem; }
+
+    /* Services : une colonne */
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Hero adjustments */
+    .hero-stats {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .hero-stat-num { font-size: 1.4rem; }
+
+    /* Actions hero : en colonne */
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Form row : une colonne */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer : une colonne */
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* About numbers */
+    .about-numbers {
+        gap: 1.25rem;
+        flex-wrap: wrap;
+    }
+
+    /* Admin panel body */
+    .admin-panel-body { padding: 0.75rem; }
+    .admin-prices-grid { grid-template-columns: 1fr; }
+
+    /* WhatsApp flotant : position ajustée */
+    .whatsapp-float {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+    }
+
+    /* Footer bottom */
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Navbar */
+    .navbar { padding: 1rem; }
+    .logo-l { font-size: 2rem; }
+    .logo-rest { font-size: 1.4rem; }
+
+    /* Container */
+    .container { padding: 0 1rem; }
+
+    /* Sections */
+    .about-section, .services-section, .reservation-section,
+    .location-section, .contact-section {
+        padding: 4rem 0;
+    }
+
+    /* Tableau admin */
+    .admin-reservations-table {
+        font-size: 0.75rem;
+    }
+}
+
+
+/* ================================================================
+   CORRECTIONS RESPONSIVE MOBILE SUPPLÉMENTAIRES
+   Optimisé pour smartphones (iOS Safari & Android Chrome)
+================================================================ */
+
+/* ---- Empêcher le zoom iOS sur les inputs ---- */
+@media (max-width: 768px) {
+    input, select, textarea {
+        font-size: 16px !important;   /* iOS zoome si < 16px */
+    }
+}
+
+/* ---- Navbar mobile corrigée ---- */
+@media (max-width: 1024px) {
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(300px, 80vw);
+        background: rgba(17, 17, 17, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-left: var(--border-gold);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 5rem 1.5rem 2rem;
+        gap: 0;
+        overflow-y: auto;
+        z-index: 95;
+        box-shadow: -10px 0 40px rgba(0,0,0,0.7);
+    }
+    .nav-links.open { display: flex; }
+
+    /* Dropdown mobile : toujours visible, style simplifié */
+    .nav-dropdown .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid rgba(201,168,76,0.3);
+        border-radius: 0;
+        background: transparent;
+        padding: 0 0 0 1rem;
+        margin-left: 1rem;
+    }
+    .nav-dropdown .dropdown-toggle { width: 100%; }
+    .nav-link { font-size: 0.88rem; padding: 0.7rem 0.5rem; width: 100%; }
+    .dropdown-menu li a { font-size: 0.8rem; padding: 0.5rem 0.75rem; }
+
+    /* Afficher les actions nav en mode liste dans le menu mobile */
+    .nav-actions {
+        display: none;  /* Cachées dans la navbar fixe */
+    }
+
+    /* Afficher WhatsApp + Réserver dans le menu mobile */
+    .nav-links::after {
+        content: '';
+        display: block;
+        flex: 1;
+    }
+}
+
+/* ---- Hero mobile ---- */
+@media (max-width: 768px) {
+    .hero-content { padding-top: 80px; }
+    .hero-title-main { font-size: clamp(3rem, 15vw, 5rem); }
+    .hero-badge { font-size: 0.6rem; letter-spacing: 0.2em; padding: 0.4rem 1rem; }
+    .hero-description { font-size: 0.82rem; }
+    .hero-btn-primary, .hero-btn-secondary {
+        padding: 0.85rem 1.75rem;
+        font-size: 0.75rem;
+        width: 100%;
+        justify-content: center;
+    }
+    .hero-stats { gap: 1rem; }
+    .hero-stat-num { font-size: 1.3rem; }
+    .hero-stat-divider { height: 30px; }
+}
+
+/* ---- Section About mobile ---- */
+@media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-visual { order: -1; }
+    .about-img-frame { max-width: 300px; margin: 0 auto; }
+    .about-numbers { gap: 1rem; }
+    .number-val { font-size: 1.7rem; }
+}
+
+/* ---- Services mobile ---- */
+@media (max-width: 768px) {
+    .services-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .service-info h3 { font-size: 1.1rem; }
+}
+@media (min-width: 480px) and (max-width: 768px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Réservation mobile ---- */
+@media (max-width: 768px) {
+    .reservation-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    .reservation-form { padding: 1.25rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .reservation-form-card { border-radius: var(--radius-md); }
+    .reservation-form-header { padding: 1.25rem; }
+    .reservation-form-header h3 { font-size: 1.1rem; }
+}
+
+/* ---- Localisation mobile ---- */
+@media (max-width: 768px) {
+    .location-wrapper { grid-template-columns: 1fr; gap: 1.5rem; }
+    .map-frame iframe { height: 280px; }
+    .maps-external-btn { justify-content: center; }
+}
+
+/* ---- Contact mobile ---- */
+@media (max-width: 768px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-card { padding: 1rem; }
+    .contact-value { font-size: 1rem; }
+}
+
+/* ---- Footer mobile ---- */
+@media (max-width: 768px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom-content { flex-direction: column; text-align: center; }
+    .footer-col-title { margin-bottom: 0.75rem; }
+}
+
+/* ---- Admin panel mobile ---- */
+@media (max-width: 768px) {
+    .admin-panel-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .admin-panel-body { padding: 0.75rem; }
+    .admin-tabs { gap: 0.3rem; }
+    .admin-tab { font-size: 0.7rem; padding: 0.4rem 0.7rem; }
+    .admin-tab span { display: none; }
+    .admin-prices-grid { grid-template-columns: 1fr; }
+    .admin-stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .admin-reservations-table { font-size: 0.72rem; }
+    .admin-reservations-table th, .admin-reservations-table td { padding: 0.5rem 0.6rem; }
+}
+
+/* ---- Gold ribbon mobile ---- */
+@media (max-width: 480px) {
+    .gold-ribbon-inner span { font-size: 0.6rem; }
+}
+
+/* ---- Scroll top & WhatsApp float mobile ---- */
+@media (max-width: 480px) {
+    .whatsapp-float { bottom: 1rem; right: 1rem; width: 50px; height: 50px; font-size: 1.3rem; }
+    .scroll-top-btn { bottom: 4.5rem; right: 1rem; }
+}
+
+/* ---- Fix iOS Safari 100vh ---- */
+@supports (-webkit-touch-callout: none) {
+    .hero-section { min-height: -webkit-fill-available; }
+}
+
+/* ---- Tap highlight supprimé sur mobile ---- */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ---- Touch scroll fluide ---- */
+.nav-links, .admin-panel, .gallery-thumbs {
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ================================================================
+   BOUTONS D'ACTION RÉSERVATIONS ADMIN
+   Accepter / Annuler / Supprimer
+================================================================ */
+
+/* Conteneur des boutons d'action */
+.action-btns {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Style de base commun à tous les boutons d'action */
+.btn-accept,
+.btn-cancel,
+.btn-pending,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.75rem;
+    border: none;
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+/* Bouton ACCEPTER — vert */
+.btn-accept {
+    background: rgba(76, 175, 130, 0.15);
+    color: var(--color-success);
+    border: 1px solid rgba(76, 175, 130, 0.4);
+}
+.btn-accept:hover {
+    background: var(--color-success);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(76,175,130,0.35);
+}
+
+/* Bouton ANNULER — rouge */
+.btn-cancel {
+    background: rgba(224, 82, 82, 0.12);
+    color: var(--color-error);
+    border: 1px solid rgba(224, 82, 82, 0.35);
+}
+.btn-cancel:hover {
+    background: var(--color-error);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(224,82,82,0.3);
+}
+
+/* Bouton REMETTRE EN ATTENTE — doré */
+.btn-pending {
+    background: rgba(201, 168, 76, 0.12);
+    color: var(--color-gold);
+    border: 1px solid rgba(201, 168, 76, 0.35);
+}
+.btn-pending:hover {
+    background: var(--color-gold);
+    color: var(--color-black);
+    transform: translateY(-1px);
+}
+
+/* Bouton SUPPRIMER — gris foncé */
+.btn-delete {
+    background: rgba(255,255,255,0.05);
+    color: var(--color-gray);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.35rem 0.55rem;
+}
+.btn-delete:hover {
+    background: rgba(224, 82, 82, 0.8);
+    color: #fff;
+    border-color: var(--color-error);
+}
+
+/* Badge de statut dans le tableau */
+.statut-badge {
+    display: inline-block;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    white-space: nowrap;
+}
+
+/* Toast élargi pour le lien WhatsApp client */
+.toast-notif {
+    max-width: 480px;
+    width: auto;
+    padding: 0.9rem 1.5rem;
+}
+
+/* Colonne Actions : largeur fixe */
+.admin-reservations-table th:last-child,
+.admin-reservations-table td:last-child {
+    min-width: 160px;
+}
+
+/* Responsive : boutons en colonne sur mobile */
+@media (max-width: 768px) {
+    .action-btns { flex-direction: column; gap: 0.3rem; }
+    .btn-accept, .btn-cancel, .btn-pending { font-size: 0.65rem; padding: 0.3rem 0.55rem; }
+    .admin-reservations-table { font-size: 0.68rem; }
+    .admin-reservations-table th, .admin-reservations-table td { padding: 0.4rem 0.4rem; }
+}
